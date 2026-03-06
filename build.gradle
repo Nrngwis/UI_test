@@ -1,0 +1,38 @@
+
+plugins {
+    id 'java'
+    id 'io.qameta.allure' version '2.11.2'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+    testImplementation 'com.codeborne:selenide:7.9.1'
+    testImplementation 'io.qameta.allure:allure-junit5:2.25.0'
+    testImplementation 'io.qameta.allure:allure-selenide:2.25.0'
+    testImplementation ('com.codeborne:video-recorder-junit5:1.0.2') {
+        transitive = true
+    }
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'allure.results.directory', file('build/allure-results').absolutePath
+}
+
+allure {
+    version = '2.25.0'
+    autoconfigure = true
+    aspectjweaver = true
+}
