@@ -21,7 +21,7 @@ dependencies {
     testImplementation 'com.codeborne:selenide:7.9.1'
     testImplementation 'io.qameta.allure:allure-junit5:2.25.0'
     testImplementation 'io.qameta.allure:allure-selenide:2.25.0'
-    testImplementation ('com.codeborne:video-recorder-junit5:1.0.2') {
+    testImplementation ('com.codeborne:selenide-video-recorder:7.9.1') {
         transitive = true
     }
 }
